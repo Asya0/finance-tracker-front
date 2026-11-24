@@ -2,8 +2,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
-import InputField from '@/components/ui/input/input';
-import Button from '@/components/ui/button/button';
+import { Button } from '@/components/ui/button/button';
+import { InputField } from '../ui/input/input';
 
 const credentialsSchema = z.object({
    email: z

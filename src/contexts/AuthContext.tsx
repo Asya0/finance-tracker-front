@@ -1,6 +1,6 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { login as apiLogin, registration as apiRegistration } from '../api/auth';
+import { login as apiLogin, registration as apiRegistration, checkSession } from '../api/auth';
 import { toast } from 'sonner';
 
 type AuthModal = 'login' | 'register' | null;
@@ -14,6 +14,7 @@ interface User {
 interface AuthContextType {
    user: User | null;
    isAuthenticated: boolean;
+   isAuthLoading: boolean;
    activeModal: AuthModal;
    openModal: (modal: Exclude<AuthModal, null>) => void;
    closeModal: () => void;
@@ -35,6 +36,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setActiveModal(modal);
    }, []);
    const closeModal = useCallback(() => setActiveModal(null), []);
+   const [isAuthLoading, setIsAuthLoading] = useState(true);
+
+   useEffect(() => {
+      const loadUser = async () => {
+         try {
+            const user = await checkSession();
+
+            setUser(user);
+            setIsAuthenticated(true);
+         } catch (error) {
+            setUser(null);
+            setIsAuthenticated(false);
+            console.error('Не удалось проверить сессию:', error);
+         } finally {
+            setIsAuthLoading(false)
+         }
+      };
+      void loadUser()
+   }, []);
 
    const login = useCallback(
       async (email: string, password: string) => {
@@ -77,6 +97,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       () => ({
          user,
          isAuthenticated,
+         isAuthLoading,
          activeModal,
          openModal,
          closeModal,
@@ -84,7 +105,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
          registration,
          logout,
       }),
-      [user, isAuthenticated, activeModal, openModal, closeModal, login, registration, logout],
+      [user, isAuthenticated, isAuthLoading, activeModal, openModal, closeModal, login, registration, logout],
    );
 
    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

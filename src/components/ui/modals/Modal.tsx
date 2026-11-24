@@ -1,5 +1,5 @@
 import React from 'react';
-import Button from '../button/button';
+import {Button} from '../button/button';
 
 interface ModalProps {
    isOpen: boolean;

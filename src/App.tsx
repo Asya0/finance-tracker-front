@@ -1,12 +1,12 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { Header } from './components/layout/header';
-import Dashboard from './pages/Dashboard';
-import Operations from './pages/Operations';
-import ProtectedRoute from './components/ProtectedRoute';
-import LoginModal from './components/ui/modals/LoginModal';
-import RegisterModal from './components/ui/modals/RegisterModal';
-import Profile from './pages/Profile';
+import {Dashboard} from './pages/Dashboard';
+import {Operations} from './pages/Operations';
+import {ProtectedRoute} from './components/ProtectedRoute';
+import {LoginModal} from './components/ui/modals/LoginModal';
+import {RegisterModal} from './components/ui/modals/RegisterModal';
+import {Profile} from './pages/Profile';
 import { Toaster } from 'sonner';
 
 const AppContent = () => {
