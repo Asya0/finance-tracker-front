@@ -4,7 +4,7 @@ export const login = (email: string, password: string) => {
    return request.post('auth/login', { email, password });
 };
 export const logout = () => {
-   return request.post('session/logout', {});
+   return request.post('auth/logout', {});
 };
 export const registration = (email: string, password: string) => {
    return request.post('auth/registration', { email, password });

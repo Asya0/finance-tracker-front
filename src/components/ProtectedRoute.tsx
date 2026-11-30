@@ -1,10 +1,12 @@
 import { useAuth } from '@/contexts/AuthContext';
+import { useModal } from '@/contexts/ModalContext';
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 
 export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
    const [isModalOpened, setIsModalOpened] = useState(false);
-   const { isAuthenticated, openModal, activeModal, isAuthLoading } = useAuth();
+   const { isAuthenticated, isAuthLoading } = useAuth();
+   const {activeModal, openModal} = useModal();
 
    useEffect(() => {
       if (!isAuthLoading && !isAuthenticated && activeModal === null && !isModalOpened) {

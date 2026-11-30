@@ -1,14 +1,16 @@
 import { CredentialsForm } from '@/components/domain/credentials-form';
 import { Modal } from './Modal';
 import { useAuth } from '@/contexts/AuthContext';
+import { useModal } from '@/contexts/ModalContext';
 
 export const RegisterModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
-   const { registration, openModal } = useAuth();
+   const { registration } = useAuth();
+   const {openModal, closeModal} = useModal()
 
    const handleSubmit = async (email: string, password: string) => {
       try {
          await registration(email, password);
-         onClose();
+         closeModal();
       } catch (e) {
          console.error('Ошибка регистрации', e);
       }

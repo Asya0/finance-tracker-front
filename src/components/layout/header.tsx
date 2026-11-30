@@ -2,6 +2,7 @@ import { Outlet, NavLink } from 'react-router-dom';
 import { Button } from '../ui/button/button';
 import { useAuth } from '@/contexts/AuthContext';
 import './header.css';
+import { useModal } from '@/contexts/ModalContext';
 
 const NAV_ITEMS = [
    { path: '/dashboard', label: 'Главная' },
@@ -10,7 +11,8 @@ const NAV_ITEMS = [
 ];
 
 export const Header = () => {
-   const { openModal, isAuthenticated, user, logout } = useAuth();
+   const { isAuthenticated, user, logout } = useAuth();
+   const {openModal} = useModal()
 
    return (
       <div className="app-layout">

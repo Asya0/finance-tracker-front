@@ -1,8 +1,10 @@
 import { CredentialsForm } from '@/components/domain/credentials-form';
 import { useAuth } from '@/contexts/AuthContext';
+import { useModal } from '@/contexts/ModalContext';
 
 export const LoginPage = () => {
-   const { login, openModal } = useAuth();
+   const { login } = useAuth();
+   const {openModal} = useModal()
    const onSubmit = (email: string, password: string) => {
       login(email, password);
    };
