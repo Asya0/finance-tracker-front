@@ -1,14 +1,17 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { AuthProvider } from './contexts/AuthContext';
 import { Header } from './components/layout/header';
-import Dashboard from './pages/Dashboard';
-import Operations from './pages/Operations';
-import ProtectedRoute from './components/ProtectedRoute';
-import LoginModal from './components/ui/modals/LoginModal';
-import RegisterModal from './components/ui/modals/RegisterModal';
+import { Dashboard } from './pages/Dashboard';
+import { Operations } from './pages/Operations';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { LoginModal } from './components/ui/modals/LoginModal';
+import { RegisterModal } from './components/ui/modals/RegisterModal';
+import { Profile } from './pages/Profile';
+import { Toaster } from 'sonner';
+import { ModalProvider, useModal } from './contexts/ModalContext';
 
-function AppContent() {
-   const { isLoginOpen, isRegisterOpen, closeModals } = useAuth();
+const AppContent = () => {
+   const { activeModal, closeModal } = useModal();
    return (
       <>
          <Routes>
@@ -24,19 +27,31 @@ function AppContent() {
                      </ProtectedRoute>
                   }
                />
+               <Route
+                  path="/profile"
+                  element={
+                     <ProtectedRoute>
+                        <Profile />
+                     </ProtectedRoute>
+                  }
+               />
             </Route>
          </Routes>
 
-         <LoginModal isOpen={isLoginOpen} onClose={closeModals} />
-         <RegisterModal isOpen={isRegisterOpen} onClose={closeModals} />
+         <Toaster position="top-right" richColors />
+
+         <LoginModal isOpen={activeModal === 'login'} onClose={closeModal} />
+         <RegisterModal isOpen={activeModal === 'register'} onClose={closeModal} />
       </>
    );
-}
+};
 
-export default function App() {
+export const App = () => {
    return (
-      <AuthProvider>
-         <AppContent />
-      </AuthProvider>
+      <ModalProvider>
+         <AuthProvider>
+            <AppContent />
+         </AuthProvider>
+      </ModalProvider>
    );
-}
+};

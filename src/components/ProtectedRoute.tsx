@@ -1,12 +1,31 @@
 import { useAuth } from '@/contexts/AuthContext';
+import { useModal } from '@/contexts/ModalContext';
+import { useEffect, useState } from 'react';
+import { Navigate } from 'react-router-dom';
 
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-   const { user, openLogin } = useAuth();
+export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+   const [isModalOpened, setIsModalOpened] = useState(false);
+   const { isAuthenticated, isAuthLoading } = useAuth();
+   const {activeModal, openModal} = useModal();
 
-   if (!user) {
-      openLogin(); // если пользователя нет - открывам модалку входа
-      return null; // ничего не рендерим пока не авторизуются
+   useEffect(() => {
+      if (!isAuthLoading && !isAuthenticated && activeModal === null && !isModalOpened) {
+         openModal('login');
+         setIsModalOpened(true);
+      }
+   }, [isAuthenticated, openModal, activeModal, isAuthLoading]);
+
+   if (isAuthLoading) {
+      return <p>Проверяем сессию...</p>;
    }
-   return <>{children}</>;
+
+   if (isAuthenticated) {
+      return <>{children}</>;
+   }
+
+   if (isModalOpened && activeModal === null) {
+      return <Navigate to="/dashboard" replace />;
+   }
+
+   return null;
 };
-export default ProtectedRoute;
